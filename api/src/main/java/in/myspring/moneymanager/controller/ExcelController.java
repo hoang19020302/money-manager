@@ -14,14 +14,14 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/excel")
+@RequestMapping("/excel/download")
 public class ExcelController {
     
     private final ExcelService excelService;
     private final IncomeService incomeService;
     private final ExpenseService expenseService;
 
-    @GetMapping("dowload/income")
+    @GetMapping("income")
     public void downloadIncomeExcel(HttpServletResponse response) throws IOException {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         String headerKey = "Content-Disposition";
@@ -30,7 +30,7 @@ public class ExcelController {
         excelService.writeIncomesToExcel(response.getOutputStream(), incomeService.getCurrentMonthIncomesForCurrentUser());
     }
 
-    @GetMapping("dowload/expense")
+    @GetMapping("expense")
     public void downloadExpenseExcel(HttpServletResponse response) throws IOException {
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         String headerKey = "Content-Disposition";

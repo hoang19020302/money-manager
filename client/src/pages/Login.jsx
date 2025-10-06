@@ -5,7 +5,7 @@ import Input from '../components/Input';
 import { API_ENDPOINTS } from '../util/apiEndpoints.js';
 import axiosConfig from '../util/axiosConfig.jsx';
 import toast from 'react-hot-toast';
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircle, X } from 'lucide-react';
 import { AppContext } from '../context/AppContext.jsx';
 
 const Login = () => {
@@ -13,6 +13,8 @@ const Login = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [isRemember, setIsRemember] = useState(false);
+    console.log(isRemember);
 
     const { reloadUser } = useContext(AppContext);
 
@@ -77,6 +79,11 @@ const Login = () => {
 
             <div className="relative z-10 w-full max-w-lg px-6">
                 <div className="bg-white bg-opacity-95 backdrop-blur-sm rounded-lg shadow-2xl p-8 max-h-[90vh] overflow-y-auto">
+                    {/* Them nut X voi icon tu lucide-react o goc phai */}
+                    <X
+                        onClick={() => navigate('/')}
+                        className="w-6 h-6 absolute top-4 right-4 cursor-pointer"
+                    />
                     <h3 className="text-2xl font-semibold text-black text-center mb-2">
                         Create An Account
                     </h3>
@@ -106,6 +113,18 @@ const Login = () => {
                                         setPassword(e.target.value)
                                     }
                                 />
+                            </div>
+                            {/* Them checkbox remember me */}
+                            <div className="flex items-center mb-4">
+                                <input
+                                    type="checkbox"
+                                    id="rememberMe"
+                                    className="mr-2"
+                                    onClick={(e) => setIsRemember(e.target.checked)}
+                                />
+                                <label htmlFor="rememberMe" className="text-sm">
+                                    Remember me
+                                </label>
                             </div>
                         </div>
 

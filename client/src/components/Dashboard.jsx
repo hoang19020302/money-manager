@@ -3,7 +3,7 @@ import SideBar from './SideBar';
 
 const Dashboard = ({ activeMenu, children }) => {
     return (
-        <div>
+        <div className="flex flex-col min-h-screen dark">
             <MenuBar activeMenu={activeMenu} />
             <div className="flex min-h-[calc(100vh-61px)]">
                 <div className="max-[1080px]:hidden">

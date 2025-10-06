@@ -1,7 +1,9 @@
 package in.myspring.moneymanager.controller;
 
+import java.net.URI;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
@@ -25,12 +27,14 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-
+import org.springframework.web.bind.annotation.PatchMapping;
 
 @RestController
 @RequiredArgsConstructor
 @Validated
 public class ProfileController {
+    @Value("${money.manager.frontend.url}")
+    private String frontendUrl;
 
     private final JwtTokenStore jwtTokenStore;
     private final ProfileService profileService;
@@ -43,13 +47,17 @@ public class ProfileController {
     }
 
     @GetMapping("/activate")
-    public ResponseEntity<String> activateProfile(@RequestParam String token) {
+    public ResponseEntity<Void> activateProfile(@RequestParam String token) {
         boolean isActivated = profileService.activateProfile(token);
+        String redirectUrl = null;
         if (isActivated) {
-            return ResponseEntity.ok("Profile activated successfully");
+            redirectUrl = frontendUrl + "/activation-success";
         } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Activation token not found or already used");
+            redirectUrl = frontendUrl + "/activation-failed";
         }
+        HttpHeaders headers = new HttpHeaders();
+        headers.setLocation(URI.create(redirectUrl));
+        return new ResponseEntity<>(headers, HttpStatus.FOUND); // 302 Redirect
     }
 
     @PostMapping("/login")
@@ -192,6 +200,12 @@ public class ProfileController {
     public ResponseEntity<ProfileDTO> getProfile() {
         ProfileDTO profile = profileService.getPublicProfile(null);
         return ResponseEntity.ok(profile);
+    }
+
+    @PatchMapping("/edit")
+    public ResponseEntity<ProfileDTO> editProfile(@RequestBody ProfileDTO profileDTO) {
+        ProfileDTO updatedProfile = profileService.editProfile(profileDTO);
+        return ResponseEntity.ok(updatedProfile);
     }
 
     @PostMapping("/change-password")

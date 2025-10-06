@@ -1,6 +1,6 @@
 import { useState, useRef, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Menu, X, User, LogOut } from 'lucide-react';
+import { Menu, X, User, LogOut, Settings } from 'lucide-react';
 import { AppContext } from '../context/AppContext';
 import { assets } from '../assets/assets';
 import SideBar from './SideBar';
@@ -33,7 +33,7 @@ const Menubar = ({ activeMenu }) => {
         localStorage.clear();
         clearUser();
         setShowDropdown(false);
-        navigate('/login');
+        //navigate('/');
     };
 
     return (
@@ -46,11 +46,22 @@ const Menubar = ({ activeMenu }) => {
                         onClick={() => setOpenSideMenu(true)}
                         className="text-gray-700 hover:text-purple-600 transition-colors block lg:hidden"
                     >
-                        <Menu className="text-2xl" />
+                        {user?.profileImageUrl ? (
+                            <img
+                                src={user?.profileImageUrl}
+                                alt="Profile"
+                                className="w-10 h-10 rounded-full object-cover"
+                            />
+                        ) : (
+                            <Menu className="text-2xl" />
+                        )}
                     </button>
 
                     {/* Logo */}
-                    <div className="flex items-center gap-2 select-none cursor-pointer" onClick={() => navigate('/dashboard')}>
+                    <div
+                        className="flex items-center gap-2 select-none cursor-pointer"
+                        onClick={() => navigate('/dashboard')}
+                    >
                         <img
                             src={assets.logo}
                             alt="logo"
@@ -68,7 +79,15 @@ const Menubar = ({ activeMenu }) => {
                         onClick={toggleDropdown}
                         className="flex items-center justify-center w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full transition-colors"
                     >
-                        <User className="text-purple-500 cursor-pointer" />
+                        {user?.profileImageUrl ? (
+                            <img
+                                src={user?.profileImageUrl}
+                                alt="Profile"
+                                className="w-10 h-10 rounded-full object-cover"
+                            />
+                        ) : (
+                            <User className="text-purple-500 cursor-pointer" />
+                        )}
                     </button>
 
                     {showDropdown && (
@@ -99,6 +118,16 @@ const Menubar = ({ activeMenu }) => {
                                         className="text-purple-500"
                                     />{' '}
                                     Profile
+                                </button>
+                                <button
+                                    onClick={() => navigate('/settings')}
+                                    className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer"
+                                >
+                                    <Settings
+                                        size={16}
+                                        className="text-purple-500"
+                                    />{' '}
+                                    Settings
                                 </button>
                                 <button
                                     onClick={handleLogout}

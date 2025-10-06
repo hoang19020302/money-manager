@@ -1,29 +1,35 @@
-import { X } from "lucide-react";
+import { X } from 'lucide-react';
 
-const Modal = ({isOpen, onClose, children, title}) => {
+const Modal = ({ isOpen, onClose, title, children }) => {
     if (!isOpen) return null;
-    return ( 
-        <div>
-            <div className="fix inset-0 z-50 flex items-center justify-center w-full h-full overflow-hidden bg-black/40 backdrop-blur-sm">
-                <div className="relative w-full max-w-2xl max-h-[90vh] p-4">
-                    <div className="relative bg-white rounded-xl shadow-2xl border border-gray-100">
-                        <div className="flex items-center justify-between p-5 md:p6 border-b border-gray-100 rounded-t-xl">
-                            <h3 className="text-xl font-semibold text-gray-800">
-                                {title}
-                            </h3>
-                            <button className="text-gray-600 hover:text-gray-900">
-                                <X className="w-6 h-6 text-gray-600" onClick={onClose} />
-                            </button>
-                        </div>
-                    </div>
-                    <div className="p-5 md:p-6">{children}</div>
-                    <div className="flex items-center justify-end p-5 md:p-6 border-t border-gray-100 rounded-b-xl">
-                        <button className="px-4 py-2 font-medium text-white bg-gray-800 rounded-md" onClick={onClose}>Close</button>
-                    </div>
+
+    return (
+        <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm transition-all"
+            onClick={onClose}
+        >
+            <div
+                className="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative animate-fadeIn overflow-visible"
+                onClick={(e) => e.stopPropagation()} // tránh đóng khi click trong form
+            >
+                {/* Header */}
+                <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-lg font-semibold text-gray-800">
+                        {title}
+                    </h3>
+                    <button
+                        onClick={onClose}
+                        className="text-gray-500 hover:text-gray-700 transition"
+                    >
+                        <X className="w-6 h-6 cursor-pointer" size={20} />
+                    </button>
                 </div>
+
+                {/* Nội dung */}
+                {children}
             </div>
         </div>
     );
-}
- 
+};
+
 export default Modal;

@@ -17,9 +17,9 @@ const ProtectedRoute = ({ children }) => {
   }
 
   // 🔹 Nếu không có user → chuyển hướng về login (giữ lại location để redirect sau)
-  // if (!user) {
-  //   return <Navigate to="/login" replace state={{ from: location }} />;
-  // }
+  if (!user) {
+    return <Navigate to="/" replace state={{ from: location }} />;
+  }
 
   // 🔹 Nếu user hợp lệ → render nội dung con
   return children;

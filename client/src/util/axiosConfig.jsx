@@ -9,7 +9,7 @@ const axiosConfig = axios.create({
 });
 
 // endpoints not requiring authentication
-const excludeEndpoints = ["/login", "/register", "/status", "/health", "/activate"]
+const excludeEndpoints = ["/login", "/register", "/status", "/health", "/activate", "/refresh", "login-with-cookie"];
 
 // request interceptor
 axiosConfig.interceptors.request.use(

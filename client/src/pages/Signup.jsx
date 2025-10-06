@@ -5,7 +5,7 @@ import Input from '../components/Input';
 import { API_ENDPOINTS } from '../util/apiEndpoints.js';
 import axiosConfig from '../util/axiosConfig';
 import toast from 'react-hot-toast';
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircle, X } from 'lucide-react';
 import ProfilePhotoSelector from '../components/ProfilePhotoSelector';
 import uploadProfileImage from '../util/uploadProfileImage';
 
@@ -52,7 +52,7 @@ const Signup = () => {
                 fullName,
                 email,
                 password,
-                profileImageUrl
+                profileImageUrl,
             });
             if (response.status === 201) {
                 toast.success('Profile created successfully.');
@@ -77,6 +77,11 @@ const Signup = () => {
 
             <div className="relative z-10 w-full max-w-lg px-6">
                 <div className="bg-white bg-opacity-95 backdrop-blur-sm rounded-lg shadow-2xl p-8 max-h-[90vh] overflow-y-auto">
+                    {/* Them nut X voi icon tu lucide-react o goc phai */}
+                    <X
+                        onClick={() => navigate('/')}
+                        className="w-6 h-6 absolute top-4 right-4 cursor-pointer"
+                    />
                     <h3 className="text-2xl font-semibold text-black text-center mb-2">
                         Create An Account
                     </h3>
@@ -87,7 +92,10 @@ const Signup = () => {
                     <form className="space-y-4" onSubmit={handleSignup}>
                         {/* Profile image */}
                         <div className="flex justify-center mb-6">
-                           <ProfilePhotoSelector image={profilePhoto} setImage={setProfilePhoto} />
+                            <ProfilePhotoSelector
+                                image={profilePhoto}
+                                setImage={setProfilePhoto}
+                            />
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -104,6 +104,14 @@ public class ProfileService {
         jwtTokenStore.revokeAllForUser(user.getEmail());
     }
 
+    public ProfileDTO editProfile(ProfileDTO profileDTO) {
+        ProfileEntity user = getCurrentProfile();
+        user.setFullName(profileDTO.getFullName());
+        user.setProfileImageUrl(profileDTO.getProfileImageUrl());
+        profileRepository.save(user);
+        return toDTO(user);
+    }
+
     public ProfileEntity getCurrentProfile() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         return profileRepository.findByEmail(authentication.getName())

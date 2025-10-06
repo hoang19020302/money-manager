@@ -1,44 +1,50 @@
-import { Layers2, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 
-const CategoryList = ({ categories, onEditCategory, onDeleteCategory }) => {
-    return ( 
-        <div className="container mx-auto p-4">
-            <div className="flex items-center justify-between mb-4">
-                <h4 className="text-lg font-semibold">Category Source</h4>
-            </div>
-            {categories.length === 0 ? (
-                <p className="text-gray-500">No categories found</p>
-            ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                    {categories.map((category) => (
-                        <div key={category.id} className="group relative flex items-center bg-white gap-4 p-3 rounded-lg hover:bg-gray-300 shadow-md">
-                            {/* Icon/Emoji display */}
-                            <div className="w-12 h-12 flex items-center justify-center text-xl text-gray-800 rounded-full">
-                                <span className="text-2xl">
-                                    {category.icon ? (
-                                        <img src={category.icon} alt={category.name} className="w-5 h-5 rounded-full" />
-                                    ) : (
-                                        <Layers2 className="w-5 h-5" size={24} />
-                                    )}
-                                </span>
-                            </div>
-                            <h5 className="text-lg font-semibold mb-2">{category.name}</h5>
-                            <p className="text-gray-500">{category.type}</p>
-                            <div className="flex justify-end mt-4">
-                                <button onClick={() => onEditCategory(category.id)} className="text-blue-500 mr-2">
-                                    <Pencil className="w-5 h-5" size={24} />
-                                </button>
-                                <button onClick={() => onDeleteCategory(category.id)} className="text-red-500">
-                                    <Trash2 className="w-5 h-5" size={24} />
-                                </button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )
-            }
-        </div>
-     );
-}
- 
+const CategoryList = ({ categories, onEdit, onDelete }) => {
+  if (!categories || categories.length === 0) {
+    return <p className="text-center text-gray-500 py-10">No categories yet.</p>;
+  }
+
+  return (
+    <div className="overflow-x-auto">
+      <table className="min-w-full text-sm">
+        <thead>
+          <tr className="text-left border-b text-gray-500">
+            <th className="pb-3">#</th>
+            <th className="pb-3">Name</th>
+            <th className="pb-3">Type</th>
+            <th className="pb-3">Icon</th>
+            <th className="pb-3 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {categories.map((cat, idx) => (
+            <tr key={cat.id} className="border-b hover:bg-gray-50">
+              <td className="py-3">{idx + 1}</td>
+              <td className="py-3 font-medium text-gray-800">{cat.name}</td>
+              <td className="py-3 capitalize text-gray-600">{cat.type}</td>
+              <td className="py-3">{cat.icon || "-"}</td>
+              <td className="py-3 text-right">
+                {/* Delete */}
+                <button
+                  onClick={() => onDelete(cat)}
+                  className="text-red-600 hover:text-red-800 font-medium flex items-center gap-1 float-right mr-2"
+                >
+                  <Trash2 size={14} /> Delete
+                </button>
+                <button
+                  onClick={() => onEdit(cat)}
+                  className="text-purple-600 hover:text-purple-800 font-medium flex items-center gap-1 float-right mr-2"
+                >
+                  <Pencil size={14} /> Edit
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
 export default CategoryList;
