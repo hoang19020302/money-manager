@@ -1,0 +1,13 @@
+{
+  "java.completion.importOrder": ["java", "javax", "org", "com"],
+  "java.completion.enabled": true,
+  "java.completion.guessMethodArguments": true,
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "commentTranslate.targetLanguage": "ko"
+}

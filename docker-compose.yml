@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  api:
+    build: ./api
+    container_name: moneymanager_api
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_REDIS_HOST=redis
+      - SPRING_MAIL_USERNAME=${BREVO_USERNAME}
+      - SPRING_MAIL_PASSWORD=${BREVO_PASSWORD}
+    depends_on:
+      - redis
+    restart: always
+
+  email-worker:
+    build: ./email-worker
+    container_name: email_worker
+    environment:
+      - SPRING_REDIS_HOST=redis
+      - SPRING_MAIL_USERNAME=${BREVO_USERNAME}
+      - SPRING_MAIL_PASSWORD=${BREVO_PASSWORD}
+    depends_on:
+      - redis
+    restart: always
+
+volumes:
+  redis_data:
