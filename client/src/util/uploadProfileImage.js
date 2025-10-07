@@ -14,7 +14,7 @@ const uploadProfileImage = async (image) => {
             const errorData = await response.json();
             throw new Error("Cloudinary upload failed: " + errorData.error.message);
         }
-    
+
         const data = await response.json();
         console.log("Cloudinary response:", data);
         return data.secure_url;

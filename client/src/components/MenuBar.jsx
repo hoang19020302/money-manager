@@ -147,17 +147,15 @@ const Menubar = ({ activeMenu }) => {
 
             {/* 🔹 Overlay */}
             <div
-                className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-20 transition-opacity duration-300 ${
-                    openSideMenu ? 'opacity-100 visible' : 'opacity-0 invisible'
-                }`}
+                className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-20 transition-opacity duration-300 ${openSideMenu ? 'opacity-100 visible' : 'opacity-0 invisible'
+                    }`}
                 onClick={() => setOpenSideMenu(false)}
             ></div>
 
             {/* 🔹 OffCanvas Side menu */}
             <div
-                className={`fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-30 transform transition-transform duration-300 ease-in-out ${
-                    openSideMenu ? 'translate-x-0' : '-translate-x-full'
-                }`}
+                className={`fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-30 transform transition-transform duration-300 ease-in-out ${openSideMenu ? 'translate-x-0' : '-translate-x-full'
+                    }`}
             >
                 <div className="flex items-center justify-between p-4 border-b border-gray-200">
                     <h2 className="text-lg font-medium text-gray-800">Menu</h2>

@@ -13,12 +13,12 @@ export const AppContextProvider = ({ children }) => {
     };
 
     const reloadUser = async () => {
-    try {
-        const res = await axiosConfig.get(API_ENDPOINTS.PROFILE);
-        setUser(res.data);
-    } catch (error) {
-        console.error(error.message);
-    }
+        try {
+            const res = await axiosConfig.get(API_ENDPOINTS.PROFILE);
+            setUser(res.data);
+        } catch (error) {
+            console.error(error.message);
+        }
     };
 
     useEffect(() => {
@@ -52,7 +52,7 @@ export const AppContextProvider = ({ children }) => {
         setUser,
         clearUser,
         loadingUser,
-        reloadUser
+        reloadUser,
     };
 
     return (

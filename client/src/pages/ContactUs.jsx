@@ -88,9 +88,8 @@ const ContactUs = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className={`bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold py-3 transition-colors duration-300 ${
-                                loading ? 'opacity-50 cursor-not-allowed' : ''
-                            }`}
+                            className={`bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold py-3 transition-colors duration-300 ${loading ? 'opacity-50 cursor-not-allowed' : ''
+                                }`}
                         >
                             {loading ? 'Sending...' : 'Send'}
                         </button>

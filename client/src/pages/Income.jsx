@@ -283,7 +283,7 @@ const Income = () => {
                                     } catch (error) {
                                         toast.error(
                                             error.message ||
-                                                'Failed to delete income',
+                                            'Failed to delete income',
                                         );
                                     }
                                 }}

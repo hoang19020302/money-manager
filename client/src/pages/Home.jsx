@@ -345,11 +345,10 @@ const Home = () => {
                                                     )}
                                                 </td>
                                                 <td
-                                                    className={`py-3 font-medium ${
-                                                        tx.type === 'income'
-                                                            ? 'text-green-600'
-                                                            : 'text-red-500'
-                                                    }`}
+                                                    className={`py-3 font-medium ${tx.type === 'income'
+                                                        ? 'text-green-600'
+                                                        : 'text-red-500'
+                                                        }`}
                                                 >
                                                     $
                                                     {tx.amount?.toLocaleString()}

@@ -34,7 +34,7 @@ public class EmailController {
             excelService.writeIncomesToExcel(os, incomeService.getCurrentMonthIncomesForCurrentUser());
             emailService.sendEmailWithAttachment(
                             profileEntity.getEmail(),
-                            "YourIncome Report",
+                            "Your Income Report",
                             "Please find the attached excel file",
                             os.toByteArray(),
                             "income.xlsx"

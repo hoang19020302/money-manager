@@ -113,15 +113,14 @@ const CategoryForm = ({ editMode = false, category, onSuccess }) => {
             <button
                 type="submit"
                 disabled={loading}
-                className={`w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-md font-medium transition ${
-                    loading ? 'opacity-50 cursor-not-allowed' : ''
-                }`}
+                className={`w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-md font-medium transition ${loading ? 'opacity-50 cursor-not-allowed' : ''
+                    }`}
             >
                 {loading
                     ? 'Saving...'
                     : editMode
-                    ? 'Update Category'
-                    : 'Add Category'}
+                        ? 'Update Category'
+                        : 'Add Category'}
             </button>
         </form>
     );

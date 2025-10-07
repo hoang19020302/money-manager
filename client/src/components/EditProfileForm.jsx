@@ -77,7 +77,11 @@ const EditProfileForm = ({ user, setUser, onClose }) => {
                         onClick={() => inputRef.current.click()}
                         className="absolute bottom-0 right-0 bg-gray-100 border border-gray-300 rounded-full p-1.5 hover:bg-gray-200 transition"
                     >
-                        {loadingUpload ? <LoaderCircle className="animate-spin" size={14} /> :<Upload size={14} className="text-gray-700" />}
+                        {loadingUpload ? (
+                            <LoaderCircle className="animate-spin" size={14} />
+                        ) : (
+                            <Upload size={14} className="text-gray-700" />
+                        )}
                     </button>
 
                     {/* Emoji button */}

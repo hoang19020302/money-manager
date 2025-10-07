@@ -284,7 +284,7 @@ const Expense = () => {
                                     } catch (error) {
                                         toast.error(
                                             error.message ||
-                                                'Failed to delete Expense',
+                                            'Failed to delete Expense',
                                         );
                                     }
                                 }}

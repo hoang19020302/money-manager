@@ -1,7 +1,7 @@
-import logo from './logo.jpg';
-import login_bg from './login_bg.jpg';
-import heroIllustrationOne from './hero-illustration-one.png';
-import heroIllustrationTwo from './hero-illustration-two.png';
+import logo from './images/logo.jpg';
+import login_bg from './images/login-bg.jpg';
+import heroIllustrationOne from './images/hero-illustration-one.png';
+import heroIllustrationTwo from './images/hero-illustration-two.png';
 import { Coins, FunnelPlus, LayoutDashboard, List, Wallet } from 'lucide-react';
 
 export const assets = { logo, login_bg, heroIllustrationOne, heroIllustrationTwo };

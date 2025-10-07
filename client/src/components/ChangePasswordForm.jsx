@@ -88,7 +88,11 @@ const ChangePasswordForm = ({ onClose }) => {
                         )}
                     </button>
                     {/* Error */}
-                    {errorOldPassword && <p className="text-red-500 font-bold">{errorOldPassword}</p>}
+                    {errorOldPassword && (
+                        <p className="text-red-500 font-bold">
+                            {errorOldPassword}
+                        </p>
+                    )}
                 </div>
             </div>
 
@@ -106,7 +110,9 @@ const ChangePasswordForm = ({ onClose }) => {
                     required
                 />
                 {/* Error */}
-                {errorNewPassword && <p className="text-red-500 font-bold">{errorNewPassword}</p>}
+                {errorNewPassword && (
+                    <p className="text-red-500 font-bold">{errorNewPassword}</p>
+                )}
             </div>
 
             {/* Confirm Password */}

@@ -33,14 +33,12 @@ const Settings = () => {
         {/* Toggle Switch */}
         <button
           onClick={() => setIsDarkMode(!isDarkMode)}
-          className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors ${
-            isDarkMode ? 'bg-purple-600' : 'bg-gray-300'
-          }`}
+          className={`relative inline-flex h-6 w-12 items-center rounded-full transition-colors ${isDarkMode ? 'bg-purple-600' : 'bg-gray-300'
+            }`}
         >
           <span
-            className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${
-              isDarkMode ? 'translate-x-6' : 'translate-x-1'
-            }`}
+            className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${isDarkMode ? 'translate-x-6' : 'translate-x-1'
+              }`}
           />
         </button>
 

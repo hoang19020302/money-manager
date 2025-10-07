@@ -138,7 +138,7 @@ const Category = () => {
                                     } catch (error) {
                                         toast.error(
                                             error.message ||
-                                                'Failed to delete category',
+                                            'Failed to delete category',
                                         );
                                     } finally {
                                         setLoadingDelete(false);

@@ -141,9 +141,8 @@ const Signup = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className={`w-full py-2 px-4 bg-purple-800 hover:bg-purple-700 text-white font-semibold rounded-md transition-colors duration-300 items-center justify-center gap-2 flex ${
-                                loading ? 'opacity-50 cursor-not-allowed' : ''
-                            }`}
+                            className={`w-full py-2 px-4 bg-purple-800 hover:bg-purple-700 text-white font-semibold rounded-md transition-colors duration-300 items-center justify-center gap-2 flex ${loading ? 'opacity-50 cursor-not-allowed' : ''
+                                }`}
                         >
                             {loading ? (
                                 <>
